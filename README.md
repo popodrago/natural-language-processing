@@ -27,7 +27,7 @@ I am particularly interested in how models can extract meaningful information fr
 
 | Project | Approach | Documented result |
 | --- | --- | --- |
-| [Multilingual African Entity Recognition](#multilingual-african-entity-recognition) | AfroXLMR, CRF, BIO tagging | **0.8952 validation entity F1** (epoch 2) |
+| [Multilingual African Entity Recognition](#multilingual-african-entity-recognition) | AfroXLMR, CRF, BIO tagging | **0.9370 validation entity F1** · **4th place** on final private leaderboard (0.93639) |
 | [Limbako Classification](#limbako-classification) | CountVectorizer, Multinomial Naive Bayes, Bayesian optimization | **0.8852 macro-F1** (5-fold CV) |
 | [Mapping Student Math Misconceptions](#mapping-student-math-misconceptions) | Three-stage DistilBERT pipeline | Preliminary inference and submission formatting |
 | [AI-Generated Text Classification](#ai-generated-text-classification) | BPE, TF-IDF, soft-voting ensemble | Experimental classification pipeline |
@@ -62,14 +62,50 @@ flowchart TD
 | Validation | 7,420 |
 | Test | 19,790 |
 
-**Saved validation results**
+#### Results and Competition Evidence
 
-| Epoch | Precision | Recall | Entity F1 |
-| ---: | ---: | ---: | ---: |
-| 1 | 83.61% | 88.76% | 86.11% |
-| 2 | 87.65% | 91.47% | **89.52%** |
+<table>
+<tr>
+<td align="center" width="33%"><strong>93.70%</strong><br/>Best validation entity F1</td>
+<td align="center" width="33%"><strong>4th</strong><br/>Final private leaderboard</td>
+<td align="center" width="33%"><strong>0.93639</strong><br/>Private leaderboard score</td>
+</tr>
+</table>
 
-The saved log ends during epoch 3 of a planned four-epoch run. The table therefore reports the completed validation epochs present in the notebook, not a final test or competition score.
+**Validation progress** (saved notebook logs and supplied final evaluation)
+
+| Checkpoint | Precision | Recall | Entity F1 |
+| --- | ---: | ---: | ---: |
+| Epoch 1 | 83.61% | 88.76% | 86.11% |
+| Epoch 2 | 87.65% | 91.47% | 89.52% |
+| Best restored checkpoint | 93% (rounded micro) | 95% (rounded micro) | **93.70%** |
+
+The final evaluation reports 12,124 entity instances. The per-entity F1 values below are rounded to two decimal places in the supplied report.
+
+| Entity | Precision | Recall | F1 | Support |
+| --- | ---: | ---: | ---: | ---: |
+| Date | 0.85 | 0.89 | 0.87 | 1,760 |
+| Location | 0.95 | 0.95 | 0.95 | 4,351 |
+| Organization | 0.89 | 0.92 | 0.90 | 2,293 |
+| Person | 0.96 | 0.98 | 0.97 | 3,720 |
+
+<div align="center">
+  <a href="assets/competition-evidence/ner-validation-report.webp">
+    <img src="assets/competition-evidence/ner-validation-report.webp" width="90%" alt="Best validation checkpoint and per-entity precision, recall, F1 and support"/>
+  </a>
+  <p><em>Final validation report from the restored best checkpoint.</em></p>
+</div>
+
+**Competition outcome:** the completed Multilingual African Entity Recognition Challenge private leaderboard shows Pacifique Mugisha in fourth place with a score of 0.93639. The private leaderboard uses approximately 63% of the test data.
+
+<div align="center">
+  <a href="assets/competition-evidence/ner-private-leaderboard.webp">
+    <img src="assets/competition-evidence/ner-private-leaderboard.webp" width="100%" alt="Final private leaderboard showing Pacifique Mugisha in fourth place with score 0.93639"/>
+  </a>
+  <p><em>Final private leaderboard — fourth place.</em></p>
+</div>
+
+The committed notebook's saved training log stops during epoch 3; the later validation and leaderboard results are documented by the original screenshots supplied separately. The validation F1 and the competition score measure distinct evaluation results.
 
 [View notebook](Entity%20Recognition.ipynb) · [Open in Kaggle](https://www.kaggle.com/code/mugishapacifique/entity-recognition-challenge-davlan-afro-xlmr-base?scriptVersionId=390170776)
 
@@ -180,14 +216,14 @@ Open the notebooks on GitHub or run them in an appropriate Kaggle environment. T
 
 ## Next Steps
 
-- Complete and document multilingual entity recognition training, including per-language results.
+- Document the full multilingual entity recognition training history and per-language results.
 - Evaluate tuned classifiers on held-out data and analyze their failure cases.
 - Improve the mathematics misconception cascade and test how errors propagate between stages.
 - Compare statistical and transformer approaches under realistic resource constraints.
 
 ## Results and Attribution
 
-All reported values come from saved notebook outputs, not newly reproduced experiments. The diagrams summarize the intended architectures; they are not experimental evidence. Competition task materials, datasets and pretrained models belong to their respective creators. The [figure sources](assets/notebook-outputs/README.md) identify the original notebook outputs.
+Reported values come from saved notebook outputs and the supplied final NER evaluation and leaderboard screenshots, not newly reproduced experiments. The diagrams summarize the intended architectures; they are not experimental evidence. Competition task materials, datasets and pretrained models belong to their respective creators. The [figure sources](assets/notebook-outputs/README.md) identify the original notebook outputs.
 
 ---
 
